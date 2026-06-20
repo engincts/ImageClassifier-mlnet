@@ -1,0 +1,43 @@
+# ---- Build çýktýlarý ----
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# ---- Visual Studio ----
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# ---- Rider / VS Code ----
+.idea/
+.vscode/
+
+# ---- Derleme & paket ----
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+
+# ---- Test sonuçlarý ----
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# ---- ML modeli (büyük, repoya konmaz) ----
+model.zip
+*.zip
+
+# ---- Dataset (büyük, README'deki komutla indirilir) ----
+assets/
+flower_photos/
+*.tgz
+
+# ---- Diðer ----
+*.tmp
+*.cache
+Thumbs.db
+.DS_Store

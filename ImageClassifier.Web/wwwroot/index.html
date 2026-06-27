@@ -1,353 +1,255 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Görsel Sınıflandırıcı</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <style>
-        :root {
-            --bg: #0B1622;
-            --surface: #0F1D2E;
-            --surface-2: #122438;
-            --border: #1E3349;
-            --line: rgba(79, 209, 197, 0.08);
-            --amber: #E8B84B;
-            --teal: #4FD1C5;
-            --text: #E6EDF3;
-            --muted: #7E94A8;
-            --danger: #E8736B;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Görsel Sınıflandırıcı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0B1622;
+    --surface: #0F1D2E;
+    --surface-2: #122438;
+    --border: #1E3349;
+    --line: rgba(79, 209, 197, 0.08);
+    --amber: #E8B84B;
+    --teal: #4FD1C5;
+    --text: #E6EDF3;
+    --muted: #7E94A8;
+    --danger: #E8736B;
+  }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-            background-size: 28px 28px;
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 48px 20px;
-        }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px;
+  }
 
-        .shell {
-            width: 100%;
-            max-width: 560px;
-        }
+  .shell { width: 100%; max-width: 560px; }
 
-        header {
-            margin-bottom: 28px;
-        }
+  header { margin-bottom: 28px; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
 
-        .eyebrow {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--teal);
-            margin-bottom: 10px;
-        }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
 
-        h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 30px;
-            line-height: 1.1;
-            letter-spacing: -0.01em;
-        }
+  /* Bırakma alanı */
+  .dropzone {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    text-align: center;
+    padding: 24px;
+    transition: background 0.18s ease;
+  }
+  .dropzone:hover { background: var(--surface-2); }
+  .dropzone.dragover { background: var(--surface-2); }
+  .dropzone.dragover::after {
+    content: "";
+    position: absolute; inset: 12px;
+    border: 1.5px dashed var(--teal);
+    border-radius: 10px;
+  }
 
-        .sub {
-            color: var(--muted);
-            font-size: 14px;
-            margin-top: 8px;
-        }
+  .drop-icon {
+    width: 46px; height: 46px;
+    color: var(--teal);
+    opacity: 0.85;
+  }
+  .drop-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+  }
+  .drop-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
 
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
-        }
+  /* Önizleme + tarama çizgisi */
+  .preview-wrap { position: relative; display: none; }
+  .preview-wrap img {
+    width: 100%; display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .scanline {
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    box-shadow: 0 0 14px 2px var(--teal);
+    opacity: 0;
+  }
+  .preview-wrap.analyzing .scanline {
+    opacity: 1;
+    animation: scan 1.1s ease-in-out infinite;
+  }
+  @keyframes scan {
+    0%   { top: 4%; }
+    50%  { top: 94%; }
+    100% { top: 4%; }
+  }
+  .preview-wrap.analyzing::before {
+    content: "İNCELENİYOR";
+    position: absolute; top: 12px; left: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.16em;
+    color: var(--teal);
+    background: rgba(11, 22, 34, 0.7);
+    padding: 4px 8px; border-radius: 4px;
+  }
 
-        /* Bırakma alanı */
-        .dropzone {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            cursor: pointer;
-            text-align: center;
-            padding: 24px;
-            transition: background 0.18s ease;
-        }
+  /* Sonuç */
+  .result {
+    border-top: 1px solid var(--border);
+    padding: 22px;
+    display: none;
+  }
+  .result.show { display: block; }
+  .result-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin-bottom: 14px;
+  }
+  .result-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 24px;
+    color: var(--amber);
+    word-break: break-word;
+  }
+  .result-conf {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 18px;
+    color: var(--teal); white-space: nowrap;
+  }
+  .bar {
+    height: 6px; border-radius: 3px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transition: width 0.6s cubic-bezier(.2,.8,.2,1);
+  }
+  .result-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    margin-top: 12px; letter-spacing: 0.04em;
+  }
 
-            .dropzone:hover {
-                background: var(--surface-2);
-            }
+  .error {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 18px 22px;
+    color: var(--danger);
+    font-size: 14px;
+  }
+  .error.show { display: block; }
 
-            .dropzone.dragover {
-                background: var(--surface-2);
-            }
+  .actions { margin-top: 16px; display: flex; justify-content: flex-end; }
+  .reset {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.06em;
+    color: var(--muted);
+    background: none; border: 1px solid var(--border);
+    padding: 9px 16px; border-radius: 8px;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .reset:hover { color: var(--text); border-color: var(--teal); }
+  .reset:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .dropzone:focus-visible { outline: 2px solid var(--teal); outline-offset: -4px; }
 
-                .dropzone.dragover::after {
-                    content: "";
-                    position: absolute;
-                    inset: 12px;
-                    border: 1.5px dashed var(--teal);
-                    border-radius: 10px;
-                }
-
-        .drop-icon {
-            width: 46px;
-            height: 46px;
-            color: var(--teal);
-            opacity: 0.85;
-        }
-
-        .drop-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 500;
-            font-size: 16px;
-        }
-
-        .drop-hint {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 0.08em;
-            color: var(--muted);
-        }
-
-        /* Önizleme + tarama çizgisi */
-        .preview-wrap {
-            position: relative;
-            display: none;
-        }
-
-            .preview-wrap img {
-                width: 100%;
-                display: block;
-                aspect-ratio: 4 / 3;
-                object-fit: cover;
-            }
-
-        .scanline {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--teal), transparent);
-            box-shadow: 0 0 14px 2px var(--teal);
-            opacity: 0;
-        }
-
-        .preview-wrap.analyzing .scanline {
-            opacity: 1;
-            animation: scan 1.1s ease-in-out infinite;
-        }
-
-        @keyframes scan {
-            0% {
-                top: 4%;
-            }
-
-            50% {
-                top: 94%;
-            }
-
-            100% {
-                top: 4%;
-            }
-        }
-
-        .preview-wrap.analyzing::before {
-            content: "İNCELENİYOR";
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.16em;
-            color: var(--teal);
-            background: rgba(11, 22, 34, 0.7);
-            padding: 4px 8px;
-            border-radius: 4px;
-        }
-
-        /* Sonuç */
-        .result {
-            border-top: 1px solid var(--border);
-            padding: 22px;
-            display: none;
-        }
-
-            .result.show {
-                display: block;
-            }
-
-        .result-row {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 14px;
-        }
-
-        .result-label {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 24px;
-            color: var(--amber);
-            word-break: break-word;
-        }
-
-        .result-conf {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 18px;
-            color: var(--teal);
-            white-space: nowrap;
-        }
-
-        .bar {
-            height: 6px;
-            border-radius: 3px;
-            background: var(--surface-2);
-            overflow: hidden;
-        }
-
-        .bar-fill {
-            height: 100%;
-            width: 0;
-            background: linear-gradient(90deg, var(--teal), var(--amber));
-            transition: width 0.6s cubic-bezier(.2,.8,.2,1);
-        }
-
-        .result-meta {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 12px;
-            letter-spacing: 0.04em;
-        }
-
-        .error {
-            display: none;
-            border-top: 1px solid var(--border);
-            padding: 18px 22px;
-            color: var(--danger);
-            font-size: 14px;
-        }
-
-            .error.show {
-                display: block;
-            }
-
-        .actions {
-            margin-top: 16px;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .reset {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-            background: none;
-            border: 1px solid var(--border);
-            padding: 9px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-            .reset:hover {
-                color: var(--text);
-                border-color: var(--teal);
-            }
-
-            .reset:focus-visible {
-                outline: 2px solid var(--teal);
-                outline-offset: 2px;
-            }
-
-        .dropzone:focus-visible {
-            outline: 2px solid var(--teal);
-            outline-offset: -4px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .preview-wrap.analyzing .scanline {
-                animation: none;
-                top: 50%;
-            }
-
-            .bar-fill {
-                transition: none;
-            }
-        }
-    </style>
+  @media (prefers-reduced-motion: reduce) {
+    .preview-wrap.analyzing .scanline { animation: none; top: 50%; }
+    .bar-fill { transition: none; }
+  }
+</style>
 </head>
 <body>
-    <main class="shell">
-        <header>
-            <div class="eyebrow">ML.NET · ResNet</div>
-            <h1>Görsel Sınıflandırıcı</h1>
-            <p class="sub">Bir görsel bırak; model onu eğitilmiş sınıflardan birine atasın.</p>
-        </header>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">ML.NET · ResNet</div>
+      <h1>Görsel Sınıflandırıcı</h1>
+      <p class="sub">Bir görsel bırak; model onu eğitilmiş sınıflardan birine atasın.</p>
+    </header>
 
-        <section class="panel">
-            <div class="dropzone" id="dropzone" tabindex="0" role="button"
-                 aria-label="Sınıflandırmak için görsel seç veya bırak">
-                <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="M21 15l-5-5L5 21" />
-                </svg>
-                <div class="drop-title">Görseli buraya bırak</div>
-                <div class="drop-hint">veya tıkla · jpg / png</div>
-            </div>
+    <section class="panel">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button"
+           aria-label="Sınıflandırmak için görsel seç veya bırak">
+        <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="M21 15l-5-5L5 21" />
+        </svg>
+        <div class="drop-title">Görseli buraya bırak</div>
+        <div class="drop-hint">veya tıkla · jpg / png</div>
+      </div>
 
-            <div class="preview-wrap" id="previewWrap">
-                <img id="preview" alt="Seçilen görsel" />
-                <div class="scanline"></div>
-            </div>
+      <div class="preview-wrap" id="previewWrap">
+        <img id="preview" alt="Seçilen görsel" />
+        <div class="scanline"></div>
+      </div>
 
-            <div class="result" id="result">
-                <div class="result-row">
-                    <span class="result-label" id="resultLabel"></span>
-                    <span class="result-conf" id="resultConf"></span>
-                </div>
-                <div class="bar"><div class="bar-fill" id="barFill"></div></div>
-                <div class="result-meta">güven oranı · en yüksek olasılıklı sınıf</div>
-            </div>
-
-            <div class="error" id="error"></div>
-        </section>
-
-        <div class="actions">
-            <button class="reset" id="reset" style="display:none">Yeni görsel</button>
+      <div class="result" id="result">
+        <div class="result-row">
+          <span class="result-label" id="resultLabel"></span>
+          <span class="result-conf" id="resultConf"></span>
         </div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        <div class="result-meta">güven oranı · en yüksek olasılıklı sınıf</div>
+      </div>
 
-        <input type="file" id="fileInput" accept="image/*" hidden />
-    </main>
+      <div class="error" id="error"></div>
+    </section>
 
-    <script>
+    <div class="actions">
+      <button class="reset" id="reset" style="display:none">Yeni görsel</button>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" hidden />
+  </main>
+
+<script>
   const dropzone   = document.getElementById('dropzone');
   const fileInput  = document.getElementById('fileInput');
   const previewWrap= document.getElementById('previewWrap');
@@ -432,6 +334,6 @@
     resetBtn.style.display = 'none';
     dropzone.style.display = 'flex';
   }
-    </script>
+</script>
 </body>
 </html>
